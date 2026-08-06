@@ -1,23 +1,28 @@
-<!-- 标签页面：标签分类并显示每个标签下面所拥有的文章总数 -->
+<!-- 标签云页面 -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
   {% include head.html %}
   <body>
-    <div id="container">
-      {% include nav.html %}
-      <div class="site">
-        <div class="tags_cloud">
+    <div class="bg-ambient"></div>
+    
+    {% include nav.html %}
+    
+    <div class="page-wrapper">
+      <div class="content-area glass-card">
+        <h2 class="year-heading">所有标签</h2>
+        <div class="tags-grid">
           {% for tag in site.tags %}
-            <!-- '/'、空格转换成 '-' -->
             {% assign tag_url = tag | first | downcase | replace: "/", "-" | replace: " ", "-" %}
-            <a href="/tags/{{ tag_url }}.html">
-              {{ tag | first }}<small>&nbsp;[{{ tag | last | size }}]</small>
+            <a class="tag-card animate-in" href="/tags/{{ tag_url }}.html">
+              <span>{{ tag | first }}</span>
+              <small>{{ tag | last | size }}</small>
             </a>
           {% endfor %}
         </div>
       </div>
     </div>
-  </body>
 
-  {% include footer.html %}
+    {% include footer.html %}
+    <script src="{{ site.baseurl }}/static/js/main.js"></script>
+  </body>
 </html>

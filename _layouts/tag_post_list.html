@@ -1,25 +1,32 @@
-<!-- 某个tag下面的所有文章列表页面 -->
+<!-- 标签下文章列表 -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
   {% include head.html %}
   <body>
-    <div id="container">
-      {% include nav.html %}
-      <div class="site">
-          <ul class="posts">
-            {% assign tag_display = page.title | split: " | " | first %}
-            <div class="tag_name">-- TAG: {{ tag_display }} --</div>
-            {% assign tag = page.name | split: '.' | first | url_decode %}
-            {% for post in site.posts %}
-              {% assign tags = post.tags | downcase %}
-              {% if tags contains tag %}
-                <li><span class="post_date">{{ post.date | date_to_string }}</span><a href="{{ post.url }}">{{ post.title }}</a></li>
-              {% endif %}
-            {% endfor %}
-          </ul>
-        </div>
+    <div class="bg-ambient"></div>
+    
+    {% include nav.html %}
+    
+    <div class="page-wrapper">
+      <div class="content-area glass-card">
+        {% assign tag_display = page.title | split: " | " | first %}
+        <div class="tag-name"># {{ tag_display }}</div>
+        <ul class="post-list">
+          {% assign tag = page.name | split: '.' | first | url_decode %}
+          {% for post in site.posts %}
+            {% assign tags = post.tags | downcase %}
+            {% if tags contains tag %}
+              <li class="post-item animate-in">
+                <a class="post-link" href="{{ post.url }}">{{ post.title }}</a>
+                <span class="post-date">{{ post.date | date: "%m-%d" }}</span>
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
       </div>
     </div>
+
+    {% include footer.html %}
+    <script src="{{ site.baseurl }}/static/js/main.js"></script>
   </body>
-  {% include footer.html %}
 </html>

@@ -1,15 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
   {% include head.html %}
   <body>
-    <div id="container">
-      {% include nav.html %}
-      <h1>404</h1>
-      <p><strong>Page not found :(</strong></p>
-      <p>Sorry! The requested page could not be found.</p>
-      <p><a class="extra" href="/">↵ Click back to home page.</a></p>
+    <div class="bg-ambient"></div>
+    
+    {% include nav.html %}
+    
+    <div class="page-wrapper">
+      <div class="content-area glass-card">
+        <div class="error-page">
+          <div class="error-code">404</div>
+          <div class="error-message">
+            <p>抱歉，你访问的页面不存在</p>
+          </div>
+          <p><a class="tag-pill error-link" href="/">← 返回首页</a></p>
+        </div>
+      </div>
     </div>
-  </body>
-  {% include footer.html %}
-</html>
 
+    {% include footer.html %}
+    <script src="{{ site.baseurl }}/static/js/main.js"></script>
+  </body>
+</html>

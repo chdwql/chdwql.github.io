@@ -1,37 +1,49 @@
-<!-- 首页 -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
   {% include head.html %}
   <body>
-    <div id="container">
-      {% include nav.html %}
-      <div class="site">
-        <div class="home">
-          <ul class="posts">
-            {% for post in site.posts %}
-              {% capture this_year %}{{ post.date | date: "%Y" }}{% endcapture %}
-              {% capture next_year %}{{ post.previous.date | date: "%Y" }}{% endcapture %}
-              {% if forloop.first %}
-                <h2>{{ this_year }}</h2>
-                <ul class="posts">
-              {% endif %}
-              <li><span class="post_date">{{ post.date | date_to_string }}</span><a href="{{ post.url }}">{{ post.title }}</a></li>
-              {% if forloop.last %}
+    <!-- 动态背景 -->
+    <div class="bg-ambient"></div>
+    
+    <!-- SVG 液态玻璃滤镜 -->
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <filter id="liquid-glass-filter">
+          <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" result="noise" seed="1"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </defs>
+    </svg>
+
+    {% include nav.html %}
+    
+    <div class="page-wrapper">
+      <div class="content-area glass-card">
+        {% for post in site.posts %}
+          {% capture this_year %}{{ post.date | date: "%Y" }}{% endcapture %}
+          {% capture next_year %}{{ post.previous.date | date: "%Y" }}{% endcapture %}
+          {% if forloop.first %}
+            <h2 class="year-heading">{{ this_year }}</h2>
+            <ul class="post-list">
+          {% endif %}
+          <li class="post-item animate-in">
+            <a class="post-link" href="{{ post.url }}">{{ post.title }}</a>
+            <span class="post-date">{{ post.date | date: "%m-%d" }}</span>
+          </li>
+          {% if forloop.last %}
             </ul>
-
-            {% else %}
+          {% else %}
             {% if this_year != next_year %}
-          </ul>
-
-          <h2>{{ next_year }}</h2>
-          <ul class="posts">
+            </ul>
+            <h2 class="year-heading">{{ next_year }}</h2>
+            <ul class="post-list">
             {% endif %}
-            {% endif %}
-            {% endfor %}
-          </ul>
-        </div>
+          {% endif %}
+        {% endfor %}
       </div>
     </div>
+
+    {% include footer.html %}
+    <script src="{{ site.baseurl }}/static/js/main.js"></script>
   </body>
-  {% include footer.html %}
 </html>

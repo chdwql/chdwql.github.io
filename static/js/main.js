@@ -1,34 +1,69 @@
-/*jslint browser: true*/
-/*global $, jQuery, alert, console*/
-$(document).ready(function () {
-  "use strict";
-  $(".highlight > pre:has(code[data-lang])").each(function() {
-    $(this).addClass("lang");
-    var lang = $(this).children("code:first").attr("data-lang");
-    $(this).addClass(lang);  // add language named class
+// main.js — 现代化博客交互
+// 不依赖任何第三方库
+
+document.addEventListener('DOMContentLoaded', () => {
+  'use strict';
+
+  // 1. 代码块语言标识
+  // 查找 .highlight > pre > code[data-lang]，为 pre 添加 'lang' 类和语言名类
+  document.querySelectorAll('.highlight > pre').forEach(pre => {
+    const code = pre.querySelector('code[data-lang]');
+    if (code) {
+      pre.classList.add('lang');
+      pre.classList.add(code.getAttribute('data-lang'));
+    }
   });
 
-
-  // ref: http://stackoverflow.com/a/9851769/1276501
-  // Opera 8.0+
-  var isOpera = (!!window.opr && !!opr.addons) || !!window.opera || navigator.userAgent.indexOf(' OPR/') >= 0;
-  // Firefox 1.0+
-  var isFirefox = typeof InstallTrigger !== 'undefined';
-  // At least Safari 3+: "[object HTMLElementConstructor]"
-  var isSafari = Object.prototype.toString.call(window.HTMLElement).indexOf('Constructor') > 0;
-  // Internet Explorer 6-11
-  var isIE = /*@cc_on!@*/false || !!document.documentMode;
-  // Edge 20+
-  var isEdge = !isIE && !!window.StyleMedia;
-  // Chrome 1+
-  var isChrome = !!window.chrome && !!window.chrome.webstore;
-  // Blink engine detection
-  var isBlink = (isChrome || isOpera) && !!window.CSS;
-
-    // isSafari function only work for safari <= 9.0.3
-    // is.js support safari >= 10.0
-  if (isSafari || is.safari()) {
-    $("body").css('font-family', 'Seravek');
+  // 2. 入场动画（Intersection Observer）
+  // 监听 .animate-in 元素，当进入视口时添加 .visible 类
+  const animateElements = document.querySelectorAll('.animate-in');
+  if (animateElements.length > 0) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -40px 0px'
+    });
+    animateElements.forEach(el => observer.observe(el));
   }
-});
 
+  // 3. 导航栏滚动效果
+  // 滚动时给 .nav-glass 添加 .scrolled 类（增强毛玻璃效果）
+  const nav = document.querySelector('.nav-glass');
+  if (nav) {
+    let lastScroll = 0;
+    const handleScroll = () => {
+      const currentScroll = window.scrollY;
+      if (currentScroll > 20) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+      lastScroll = currentScroll;
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll(); // 初始化
+  }
+
+  // 4. 阅读进度条
+  // 仅在存在 .progress-bar 的页面（文章页）启用
+  const progressBar = document.querySelector('.progress-bar');
+  if (progressBar) {
+    const updateProgress = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = Math.min(progress, 100) + '%';
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress(); // 初始化
+  }
+
+  // 5. 平滑滚动
+  document.documentElement.style.scrollBehavior = 'smooth';
+});

@@ -1,9 +1,13 @@
-<!-- 全局顶部导航栏 -->
-<div class="header">
-  <span class="title"><a href="/">{{ site.title }}</a></span>
-  {% for nav in site.nav %}
-    {% assign nav_name = nav | split: '=' | first %}
-    {% assign nav_url = nav | split: '=' | last %}
-    &#47;&nbsp;<a class="extra" href="{{ nav_url }}">{{ nav_name }}</a>
-  {% endfor %}
-</div>
+<!-- 液态玻璃导航栏 -->
+<nav class="nav-glass">
+  <div class="nav-inner">
+    <a href="/" class="nav-title">{{ site.title }}</a>
+    <div class="nav-links">
+      {% for nav in site.nav %}
+        {% assign nav_name = nav | split: '=' | first %}
+        {% assign nav_url = nav | split: '=' | last %}
+        <a class="nav-link" href="{{ nav_url }}">{{ nav_name }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</nav>

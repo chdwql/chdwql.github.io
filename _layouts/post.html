@@ -1,17 +1,23 @@
-<!-- 文章内容布局页 -->
+<!-- 文章内容页 -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
   {% include head.html %}
   <body>
-    <div id="container">
-      {% include nav.html %}
-      <div class="site">
+    <div class="bg-ambient"></div>
+    <div class="progress-bar"></div>
+    
+    {% include nav.html %}
+    
+    <div class="page-wrapper">
+      <div class="content-area glass-card">
         {% include post_header.html %}
-        <div class="post">
+        <div class="post-content">
           {{ content }}
         </div>
       </div>
     </div>
+
+    {% include footer.html %}
+    <script src="{{ site.baseurl }}/static/js/main.js"></script>
   </body>
-  {% include footer.html %}
 </html>

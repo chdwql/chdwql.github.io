@@ -1,25 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
   {% include head.html %}
   <body>
-    <div id="container">
-      {% include nav.html %}
-      <div class="site">
-        <div id="page_header">
-          <div id="page_title">
-            <h1>{{ page.title }}</h1>
-          </div>
-          <div id="page_meta">
-            <span class="page_meta_date">
-              &#91;&nbsp;{{ site.time | date_to_long_string }}&nbsp;&#93;
-            </span>
+    <div class="bg-ambient"></div>
+    
+    {% include nav.html %}
+    
+    <div class="page-wrapper">
+      <div class="content-area glass-card">
+        <div class="post-header">
+          <h1 class="post-title">{{ page.title }}</h1>
+          <div class="post-meta">
+            <span class="post-meta-date">{{ site.time | date: "%Y-%m-%d" }}</span>
           </div>
         </div>
-        <div class="post">
+        <div class="post-content">
           {{ content }}
         </div>
       </div>
     </div>
+
+    {% include footer.html %}
+    <script src="{{ site.baseurl }}/static/js/main.js"></script>
   </body>
-  {% include footer.html %}
 </html>
