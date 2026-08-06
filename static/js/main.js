@@ -66,4 +66,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 5. 平滑滚动
   document.documentElement.style.scrollBehavior = 'smooth';
+
+  // 6. 浅色/暗色主题切换逻辑
+  const themeToggleBtn = document.getElementById('theme-toggle');
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const targetTheme = currentTheme === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', targetTheme);
+      localStorage.setItem('theme', targetTheme);
+    });
+  }
 });

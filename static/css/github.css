@@ -110,3 +110,46 @@
 .highlight .ge {
   font-style: italic;
 }
+
+/* ==========================================================================
+   GitHub Light Theme Overrides
+   ========================================================================== */
+:root[data-theme="light"] .highlight { color: #24292e; }
+:root[data-theme="light"] .highlight .k,
+:root[data-theme="light"] .highlight .kd,
+:root[data-theme="light"] .highlight .kn,
+:root[data-theme="light"] .highlight .kp,
+:root[data-theme="light"] .highlight .kr,
+:root[data-theme="light"] .highlight .kt { color: #d73a49; }
+:root[data-theme="light"] .highlight .s,
+:root[data-theme="light"] .highlight .s1,
+:root[data-theme="light"] .highlight .s2,
+:root[data-theme="light"] .highlight .se,
+:root[data-theme="light"] .highlight .sh,
+:root[data-theme="light"] .highlight .si,
+:root[data-theme="light"] .highlight .sx { color: #032f62; }
+:root[data-theme="light"] .highlight .c,
+:root[data-theme="light"] .highlight .c1,
+:root[data-theme="light"] .highlight .cm,
+:root[data-theme="light"] .highlight .cs,
+:root[data-theme="light"] .highlight .cp { color: #6a737d; }
+:root[data-theme="light"] .highlight .nf,
+:root[data-theme="light"] .highlight .nx { color: #6f42c1; }
+:root[data-theme="light"] .highlight .nc,
+:root[data-theme="light"] .highlight .nn { color: #e36209; }
+:root[data-theme="light"] .highlight .m,
+:root[data-theme="light"] .highlight .mi,
+:root[data-theme="light"] .highlight .mf,
+:root[data-theme="light"] .highlight .mh,
+:root[data-theme="light"] .highlight .mo { color: #005cc5; }
+:root[data-theme="light"] .highlight .nv,
+:root[data-theme="light"] .highlight .vi,
+:root[data-theme="light"] .highlight .vg,
+:root[data-theme="light"] .highlight .vc { color: #e36209; }
+:root[data-theme="light"] .highlight .o,
+:root[data-theme="light"] .highlight .ow { color: #d73a49; }
+:root[data-theme="light"] .highlight .nb { color: #005cc5; }
+:root[data-theme="light"] .highlight .na,
+:root[data-theme="light"] .highlight .nl { color: #005cc5; }
+:root[data-theme="light"] .highlight .nd,
+:root[data-theme="light"] .highlight .ne { color: #6f42c1; }
