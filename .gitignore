@@ -1,0 +1,10 @@
+# 私密文章明文目录（绝对不提交到公开仓库）
+_private_src/
+
+# Jekyll / 系统临时文件
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+.DS_Store
+Thumbs.db

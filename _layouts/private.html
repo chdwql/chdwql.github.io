@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  {% include head.html %}
+  <body>
+    <div class="bg-ambient"></div>
+    <div class="progress-bar"></div>
+
+    {% include nav.html %}
+
+    <div class="page-wrapper">
+      <div class="content-area glass-card">
+        <div id="private-app" data-vault-url="{{ site.baseurl }}/static/data/private-vault.json">
+          <!-- 未解锁：密码验证视图 -->
+          <div id="vault-lock-view" class="vault-lock-view">
+            <div class="vault-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="3" ry="3"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h1 class="vault-title">私密空间</h1>
+            <p class="vault-subtitle">仅自己可见的加密随笔，本地浏览器实时解密</p>
+            <form id="vault-unlock-form" class="vault-form">
+              <input
+                type="password"
+                id="vault-password"
+                class="vault-input"
+                placeholder="输入访问密码..."
+                autocomplete="current-password"
+                required
+              />
+              <button type="submit" id="vault-submit-btn" class="vault-btn">解锁</button>
+            </form>
+            <p id="vault-error" class="vault-error" role="alert"></p>
+          </div>
+
+          <!-- 已解锁：私密文章列表视图 -->
+          <div id="vault-list-view" class="vault-hidden">
+            <div class="vault-toolbar">
+              <h2 class="year-heading" style="margin: 0;">私密随笔 · <span id="vault-count">0</span> 篇</h2>
+              <button type="button" id="vault-lock-btn" class="vault-action-btn">锁定</button>
+            </div>
+            <ul id="vault-post-list" class="post-list"></ul>
+          </div>
+
+          <!-- 已解锁：单篇阅读视图 -->
+          <div id="vault-article-view" class="vault-hidden">
+            <div class="vault-toolbar">
+              <button type="button" id="vault-back-btn" class="vault-action-btn">← 返回列表</button>
+              <button type="button" id="vault-lock-btn-article" class="vault-action-btn">锁定</button>
+            </div>
+            <div class="post-header">
+              <h1 id="vault-article-title" class="post-title"></h1>
+              <div class="post-meta">
+                <span id="vault-article-tags"></span>
+                <span id="vault-article-date" class="post-meta-date"></span>
+              </div>
+            </div>
+            <div id="vault-article-content" class="post-content"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% include footer.html %}
+    <script src="{{ site.baseurl }}/static/js/main.js"></script>
+    <script src="{{ site.baseurl }}/static/js/private-vault.js"></script>
+  </body>
+</html>

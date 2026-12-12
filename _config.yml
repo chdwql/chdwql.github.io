@@ -39,3 +39,5 @@ exclude:
   - vendor/
   - .git/
   - README.md
+  - _private_src/
+  - scripts/
